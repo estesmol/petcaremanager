@@ -298,6 +298,133 @@
   .community-body { padding: 10px 12px 12px; }
   .community-body .tag { margin-bottom: 6px; display: inline-block; }
   .community-body p { font-size: 12px; line-height: 1.45; color: var(--ink); }
+  .community-card { cursor: pointer; transition: transform .12s, box-shadow .15s; }
+  .community-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(255, 107, 87, .25); }
+  .learn-more {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--white);
+    background: var(--coral);
+    padding: 5px 14px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(255, 107, 87, .3);
+  }
+  .community-card:hover .learn-more { background: var(--coral-dark); }
+
+  /* ---------- Community detail overlay ---------- */
+  .detail-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+  }
+  .detail-overlay.open { display: flex; }
+  .detail-banner {
+    position: relative;
+    height: 240px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+  }
+  .detail-close {
+    position: absolute;
+    top: 12px; left: 12px;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,.85);
+    color: var(--coral-dark);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  }
+  .banner-dots {
+    position: absolute;
+    bottom: 10px; left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    z-index: 2;
+  }
+  .banner-dots span {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.6);
+  }
+  .banner-dots span.on { background: var(--white); }
+  .banner-track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .banner-track::-webkit-scrollbar { display: none; }
+  .banner-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+  }
+  .detail-body { flex: 1; overflow-y: auto; padding: 18px 18px 28px; }
+  .detail-body h2 { margin-bottom: 2px; }
+  .detail-sub { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+  .promo {
+    background: var(--coral-light);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--coral-dark);
+    margin-bottom: 14px;
+  }
+  .detail-row {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(141,103,72,.1);
+    font-size: 13px;
+  }
+  .detail-row b { display: block; color: var(--coral-dark); font-size: 12px; margin-bottom: 3px; }
+  .detail-list-row { background: var(--white); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; box-shadow: 0 2px 8px rgba(141,103,72,.1); font-size: 13px; }
+  .detail-list-row b { display: block; color: var(--coral-dark); font-size: 12px; margin-bottom: 6px; }
+  .detail-list-row ul { padding-left: 18px; }
+  .detail-list-row li { margin-bottom: 3px; }
+  .detail-tip {
+    background: var(--mint);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #2f5e44;
+  }
+  .detail-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    border: 2px solid var(--peach);
+    border-radius: 999px;
+    padding: 10px 18px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--coral-dark);
+    text-decoration: none;
+  }
+  .detail-link:hover { background: var(--coral); border-color: var(--coral); color: var(--white); }
+  .detail-link span:last-child { font-size: 15px; }
 
   /* ---------- Services ---------- */
   .filters { display: flex; gap: 10px; margin-bottom: 12px; }
@@ -413,65 +540,6 @@
       <!-- Section 3: Community announcements -->
       <h3>Community</h3>
       <div class="community-scroll" id="announcements"></div>
-
-      <!-- Section 4: My Profile -->
-      <h2>My Profile</h2>
-      <div class="card">
-        <h3>My Pets</h3>
-        <div id="owner-pet-list"></div>
-        <details>
-          <summary>Add a new pet</summary>
-          <form id="pet-form">
-            <label for="pet-name">Pet name</label>
-            <input id="pet-name" type="text" required placeholder="e.g. Milo">
-            <label for="pet-emoji">Type</label>
-            <select id="pet-emoji">
-              <option value="🐶">Dog 🐶</option>
-              <option value="🐱">Cat 🐱</option>
-              <option value="🐰">Rabbit 🐰</option>
-              <option value="🐹">Hamster 🐹</option>
-              <option value="🦜">Bird 🦜</option>
-              <option value="🐢">Turtle 🐢</option>
-            </select>
-            <label for="pet-color">Color code</label>
-            <select id="pet-color">
-              <option value="#7a9e7e">Sage green</option>
-              <option value="#6b5b95">Plum</option>
-              <option value="#ff9f68">Sunny orange</option>
-              <option value="#5ba3d9">Sky blue</option>
-              <option value="#e57ba0">Rosy pink</option>
-            </select>
-            <button type="submit" class="btn">Add Pet 🐾</button>
-          </form>
-        </details>
-      </div>
-
-      <div class="card">
-        <h3>Co-Owners</h3>
-        <div class="muted" style="margin-bottom:10px;">People who help care for your pets — roommates, partners, family.</div>
-        <div id="coowner-list"></div>
-        <details>
-          <summary>Add a co-owner</summary>
-          <form id="coowner-form">
-            <label for="coowner-name">Name</label>
-            <input id="coowner-name" type="text" required placeholder="e.g. Sam">
-            <label for="coowner-relation">Relationship</label>
-            <select id="coowner-relation">
-              <option>Partner</option>
-              <option>Roommate</option>
-              <option>Family</option>
-            </select>
-            <label for="coowner-emoji">Avatar</label>
-            <select id="coowner-emoji">
-              <option value="🧑">🧑</option>
-              <option value="👩">👩</option>
-              <option value="👨">👨</option>
-              <option value="🧓">🧓</option>
-            </select>
-            <button type="submit" class="btn">Add Co-Owner 💛</button>
-          </form>
-        </details>
-      </div>
     </section>
 
     <!-- ===================== Tab 2: Tracker ===================== -->
@@ -542,7 +610,87 @@
       </div>
     </section>
 
+    <!-- ===================== Tab 4: Profile ===================== -->
+    <section id="section-profile">
+      <h2>My Profile</h2>
+
+      <div class="card profile-card">
+        <div class="avatar">👩</div>
+        <div>
+          <b id="profile-name" style="font-size:16px;">estesmol</b>
+          <div class="muted">Primary owner · pet parent</div>
+          <div class="stats">
+            <span class="stat-chip" id="stat-pets-profile">🐾 0 pets</span>
+            <span class="stat-chip" id="stat-appts-profile">🗓️ 0 appts</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>My Pets</h3>
+        <div id="owner-pet-list"></div>
+        <details>
+          <summary>Add a new pet</summary>
+          <form id="pet-form">
+            <label for="pet-name">Pet name</label>
+            <input id="pet-name" type="text" required placeholder="e.g. Milo">
+            <label for="pet-emoji">Type</label>
+            <select id="pet-emoji">
+              <option value="🐶">Dog 🐶</option>
+              <option value="🐱">Cat 🐱</option>
+              <option value="🐰">Rabbit 🐰</option>
+              <option value="🐹">Hamster 🐹</option>
+              <option value="🦜">Bird 🦜</option>
+              <option value="🐢">Turtle 🐢</option>
+            </select>
+            <label for="pet-color">Color code</label>
+            <select id="pet-color">
+              <option value="#7a9e7e">Sage green</option>
+              <option value="#6b5b95">Plum</option>
+              <option value="#ff9f68">Sunny orange</option>
+              <option value="#5ba3d9">Sky blue</option>
+              <option value="#e57ba0">Rosy pink</option>
+            </select>
+            <button type="submit" class="btn">Add Pet 🐾</button>
+          </form>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Co-Owners</h3>
+        <div class="muted" style="margin-bottom:10px;">People who help care for your pets — roommates, partners, family.</div>
+        <div id="coowner-list"></div>
+        <details>
+          <summary>Add a co-owner</summary>
+          <form id="coowner-form">
+            <label for="coowner-name">Name</label>
+            <input id="coowner-name" type="text" required placeholder="e.g. Sam">
+            <label for="coowner-relation">Relationship</label>
+            <select id="coowner-relation">
+              <option>Partner</option>
+              <option>Roommate</option>
+              <option>Family</option>
+            </select>
+            <label for="coowner-emoji">Avatar</label>
+            <select id="coowner-emoji">
+              <option value="🧑">🧑</option>
+              <option value="👩">👩</option>
+              <option value="👨">👨</option>
+              <option value="🧓">🧓</option>
+            </select>
+            <button type="submit" class="btn">Add Co-Owner 💛</button>
+          </form>
+        </details>
+      </div>
+    </section>
+
   </main>
+
+  <!-- ---------- Community detail overlay ---------- -->
+  <div class="detail-overlay" id="detail-overlay">
+    <div class="detail-banner" id="detail-banner"></div>
+    <div class="detail-body" id="detail-body"></div>
+  </div>
 
   <!-- ---------- Bottom tab bar ---------- -->
   <nav class="tabbar">
@@ -554,6 +702,9 @@
     </button>
     <button id="nav-services" onclick="showSection('services')">
       <span class="tab-icon">📍</span>Services
+    </button>
+    <button id="nav-profile" onclick="showSection('profile')">
+      <span class="tab-icon">🐾</span>Profile
     </button>
   </nav>
 
@@ -574,11 +725,95 @@ let appointments = [
   { id: 2, petId: 2, title: "Grooming session", date: "2026-11-26T14:30" }
 ];
 const announcements = [
-  { tag: "Lost pet", emoji: "🐈", bg: "#ffe3dd", fg: "#c0392b", text: "Missing: \"Simba\", ginger tabby, last seen near TTDI. Slipper spotted at Mutiara Damansara — please help reunite!" },
-  { tag: "New café", emoji: "☕", bg: "#ffefe6", fg: "#b5651d", text: "Paws & Latte pet café now open in Bangsar, KL. Free puppuccino for every furbumania member!" },
-  { tag: "New park", emoji: "🌳", bg: "#e8f6ee", fg: "#3e7d58", text: "Desa ParkCity Central Park dog run reopens this weekend — agility course & splash zone included!" },
-  { tag: "Lost pet", emoji: "🐕", bg: "#ffe3dd", fg: "#c0392b", text: "Found: friendly beagle wandering near Seksyen 17, Shah Alam. Call 012-345 6789 to reunite!" },
-  { tag: "Event", emoji: "🎈", bg: "#eaf3fb", fg: "#3e7d58", text: "Pet Fun Fair at Setia City Mall this 29–30 Nov — adopt-a-pet drive, grooming demos & treats!" }
+  {
+    id: 1, tag: "Lost pet", emoji: "🐈", bg: "#ffe3dd", fg: "#c0392b",
+    text: "Missing: \"Simba\", ginger tabby, last seen near TTDI. Slipper spotted at Mutiara Damansara — please help reunite!",
+    detail: {
+      type: "lost", banner: ["🐈"],
+      title: "Simba", subtitle: "Missing ginger tabby",
+      rows: [
+        ["🐾 Name", "Simba"],
+        ["🐱 Specs", "Ginger tabby · male · 3 years old · medium build · orange collar with bell"],
+        ["🧬 Breed", "Domestic shorthair (tabby pattern)"],
+        ["📍 Last seen", "Near TTDI, Jalan Tun Mohd Fuad. Also spotted around Mutiara Damansara"],
+        ["🍪 Responds to / treats", "Answers to \"Simba!\" and the shake of a treat bag. Favourites: Churu tuna, freeze-dried chicken. May hide under cars if scared"],
+        ["📞 Contact owner", "Ashley · 012-889 4521 · ashley.k@example.com"]
+      ]
+    }
+  },
+  {
+    id: 2, tag: "New café", emoji: "☕", bg: "#ffefe6", fg: "#b5651d",
+    text: "Paws & Latte pet café now open in Bangsar, KL. Free puppuccino for every furbumania member!",
+    detail: {
+      type: "cafe", banner: ["☕", "🎉"],
+      title: "Paws & Latte", subtitle: "New pet café in Bangsar",
+      promo: "🎉 Grand opening: FREE puppuccino for every member + 20% off pastries until 31 Dec 2026!",
+      rows: [
+        ["📍 Location", "48, Jalan Telawi 3, Bangsar, 59100 Kuala Lumpur"],
+        ["🍽️ Reservation", "Walk-ins welcome. Weekend pet high-tea via WhatsApp booking (2 pax min). Terrace seats 12 furry guests"],
+        ["📞 Contact café", "03-2284 9050 · hello@pawslatte.my · IG @pawslatte.kl"]
+      ],
+      links: [
+        ["🗺️ Open in Google Maps", "https://www.google.com/maps/search/?api=1&query=Paws+and+Latte+Bangsar+Kuala+Lumpur"],
+        ["🚗 Open in Waze", "https://waze.com/ul?q=Paws%20and%20Latte%20Bangsar"],
+        ["📄 Online menu (PDF)", "https://example.com/paws-latte-menu.pdf"]
+      ]
+    }
+  },
+  {
+    id: 3, tag: "New park", emoji: "🌳", bg: "#e8f6ee", fg: "#3e7d58",
+    text: "Desa ParkCity Central Park dog run reopens this weekend — agility course & splash zone included!",
+    detail: {
+      type: "park", banner: ["🌳", "🎾", "💧"],
+      title: "Desa ParkCity Central Park", subtitle: "Reopening · dog run & splash zone",
+      rows: [
+        ["📅 Opening & itinerary", "Reopens Sat 19 Dec 2026. 9 AM ribbon-cutting, goodie bags for first 50 pups. Agility demo 10 AM → splash zone fun 11 AM → best-dressed pup contest 12 PM"],
+        ["⏰ Opening hours", "Daily 7:00 AM – 10:00 PM · Dog run section 7:00 AM – 9:00 PM"],
+        ["🐾 Pet activities", "Off-leash play zone, agility course, splash pool, monthly \"Yappy Hour\" meetup for small breeds"]
+      ],
+      lists: [
+        ["✅ Do's", ["Keep your dog leashed outside the run", "Bring water for your pet", "Clean up after your pet"]],
+        ["🚫 Don'ts", ["No aggressive or unvaccinated dogs", "No bicycles inside the dog run", "No littering or feeding strays inside the run"]]
+      ],
+      tips: "💡 Helpful tips: free 2-hr parking at The Clubhouse basement; street parking fills after 8 AM on weekends. Wear light breathable clothes — little shade at noon. Best sunrise: east lawn 7:15 AM. Best sunset: west bridge 7:20 PM.",
+      links: [["📄 Park map (PDF)", "https://example.com/desaparkcity-map.pdf"]]
+    }
+  },
+  {
+    id: 4, tag: "Lost pet", emoji: "🐕", bg: "#ffe3dd", fg: "#c0392b",
+    text: "Found: friendly beagle wandering near Seksyen 17, Shah Alam. Call 012-345 6789 to reunite!",
+    detail: {
+      type: "lost", banner: ["🐕"],
+      title: "Unknown beagle (\"Buddy\"?)", subtitle: "Found beagle seeking owner",
+      rows: [
+        ["🐾 Name", "Unknown — answers to \"Buddy\"?"],
+        ["🐶 Specs", "Beagle · male (unconfirmed) · adult · tricolour coat, red collar, no tag"],
+        ["🧬 Breed", "Beagle"],
+        ["📍 Last seen", "Found wandering near Seksyen 17, Shah Alam, by the morning market"],
+        ["🍪 Responds to / treats", "Comes when whistled, sits for treats. Loves biscuits & peanut butter. Well-trained — likely a family pet"],
+        ["📞 Contact", "Mr. Tan (finder) · 012-345 6789 · currently at Shah Alam Animal Shelter"]
+      ]
+    }
+  },
+  {
+    id: 5, tag: "Event", emoji: "🎈", bg: "#eaf3fb", fg: "#3e7d58",
+    text: "Pet Fun Fair at Setia City Mall this 29–30 Nov — adopt-a-pet drive, grooming demos & treats!",
+    detail: {
+      type: "cafe", banner: ["🎈", "🐾"],
+      title: "Pet Fun Fair", subtitle: "Setia City Mall · 29–30 Nov",
+      promo: "🎈 Adopt-a-pet drive: adoption fees waived for senior pets during the fair!",
+      rows: [
+        ["📍 Location", "Setia City Mall, Persiaran Setia Dagang, Setia Alam, 40170 Shah Alam"],
+        ["🍽️ Reservation", "Free entry, no booking needed. Grooming demo seats are first-come-first-served"],
+        ["📞 Contact", "Event hotline 019-275 6634 · events@petfunfair.my"]
+      ],
+      links: [
+        ["🗺️ Open in Google Maps", "https://www.google.com/maps/search/?api=1&query=Setia+City+Mall+Shah+Alam"],
+        ["🚗 Open in Waze", "https://waze.com/ul?q=Setia%20City%20Mall"],
+        ["📄 Event guide (PDF)", "https://example.com/petfunfair-guide.pdf"]
+      ]
+    }
+  }
 ];
 const services = [
   { name: "Golden Paws Hotel", type: "🏨 Pet hotel", location: "Mont Kiara", animals: ["Dog", "Cat"], phone: "03-6412 8890" },
@@ -606,12 +841,13 @@ let nextPetId = 3, nextApptId = 3, nextCoOwnerId = 2;
 
 // ------------------------- Navigation -------------------------
 function showSection(name) {
-  ["home", "tracker", "services"].forEach(s => {
+  ["home", "tracker", "services", "profile"].forEach(s => {
     $("section-" + s).classList.toggle("active", s === name);
     $("nav-" + s).classList.toggle("active", s === name);
   });
   document.querySelector("main").scrollTop = 0;
   if (name === "home") renderHome();
+  if (name === "profile") renderProfile();
 }
 
 // ------------------------- Home (owner profile) -------------------------
@@ -636,15 +872,46 @@ function renderHome() {
 
   // Community announcements as horizontal scroll cards with thumbnails
   $("announcements").innerHTML = announcements.map(a =>
-    `<div class="community-card">
+    `<div class="community-card" onclick="openCommunityDetail(${a.id})">
       <div class="community-thumb" style="background:${a.bg}">${a.emoji}</div>
       <div class="community-body">
         <span class="tag" style="background:${a.bg};color:${a.fg};">${a.tag}</span>
         <p>${a.text}</p>
+        <span class="learn-more">Learn more →</span>
       </div>
     </div>`
   ).join("");
 
+  $("owner-pet-list").innerHTML = pets.map(p =>
+    `<div class="pet-item">
+      <div class="pet-avatar" style="border-color:${p.color}">${p.emoji}</div>
+      <div class="pet-info"><b>${p.name}</b><span class="muted">${p.emoji === "🐱" ? "Cat" : p.emoji === "🐶" ? "Dog" : "Pet"} · schedule color</span>
+        <span class="dot" style="background:${p.color};margin-left:6px;"></span></div>
+      <div class="pet-actions">
+        <button class="btn-small" onclick="showSection('tracker')">Schedule</button>
+        <button class="btn-small danger" onclick="deletePet(${p.id})">✕</button>
+      </div>
+    </div>`
+  ).join("") || `<div class="empty">No pets yet — add your first fur baby! 🐾</div>`;
+
+  $("coowner-list").innerHTML = coOwners.map(c =>
+    `<div class="coowner-item">
+      <div class="coowner-avatar">${c.emoji}</div>
+      <div style="flex:1;"><b style="font-size:14px;">${c.name}</b><div class="muted">can view & manage pets</div></div>
+      <span class="role-chip">${c.relation}</span>
+      <button class="btn-small danger" onclick="deleteCoOwner(${c.id})">✕</button>
+    </div>`
+  ).join("") || `<div class="empty">No co-owners yet.</div>`;
+}
+
+// ------------------------- Profile tab -------------------------
+function renderProfile() {
+  $("stat-pets-profile").textContent = "🐾 " + pets.length + " pet" + (pets.length === 1 ? "" : "s");
+  $("stat-appts-profile").textContent = "🗓️ " + appointments.length + " appt" + (appointments.length === 1 ? "" : "s");
+  renderProfileLists();
+}
+
+function renderProfileLists() {
   $("owner-pet-list").innerHTML = pets.map(p =>
     `<div class="pet-item">
       <div class="pet-avatar" style="border-color:${p.color}">${p.emoji}</div>
@@ -690,6 +957,51 @@ $("coowner-form").addEventListener("submit", e => {
 function deleteCoOwner(id) {
   coOwners = coOwners.filter(c => c.id !== id);
   renderHome();
+}
+
+// ------------------------- Community detail overlay -------------------------
+function openCommunityDetail(id) {
+  const a = announcements.find(x => x.id === id);
+  if (!a || !a.detail) return;
+  const d = a.detail;
+
+  // Portrait banner (carousel when multiple slides)
+  const slides = d.banner.map((emo, i) =>
+    `<div class="banner-slide" style="background:${a.bg}">${emo}</div>`
+  ).join("");
+  const dots = d.banner.length > 1
+    ? `<div class="banner-dots">${d.banner.map((_, i) => `<span class="${i === 0 ? "on" : ""}"></span>`).join("")}</div>`
+    : "";
+  $("detail-banner").innerHTML =
+    `<button class="detail-close" onclick="closeCommunityDetail()">←</button>
+     <div class="banner-track" id="banner-track">${slides}</div>${dots}`;
+
+  // Dot indicator follows carousel scroll
+  const track = $("banner-track");
+  track.onscroll = () => {
+    const idx = Math.round(track.scrollLeft / track.clientWidth);
+    $("detail-banner").querySelectorAll(".banner-dots span").forEach((el, i) =>
+      el.classList.toggle("on", i === idx));
+  };
+
+  // Body: title, promo, rows, lists, tips, links
+  let html = `<h2>${d.title}</h2><div class="detail-sub">${d.subtitle}</div>`;
+  if (d.promo) html += `<div class="promo">${d.promo}</div>`;
+  if (d.rows) html += d.rows.map(([label, val]) =>
+    `<div class="detail-row"><b>${label}</b>${val}</div>`).join("");
+  if (d.lists) html += d.lists.map(([label, items]) =>
+    `<div class="detail-list-row"><b>${label}</b><ul>${items.map(it => `<li>${it}</li>`).join("")}</ul></div>`).join("");
+  if (d.tips) html += `<div class="detail-tip">${d.tips}</div>`;
+  if (d.links) html += d.links.map(([label, url]) =>
+    `<a class="detail-link" href="${url}" target="_blank" rel="noopener"><span>${label}</span><span>→</span></a>`).join("");
+  $("detail-body").innerHTML = html;
+
+  $("detail-overlay").classList.add("open");
+  $("detail-body").scrollTop = 0;
+}
+
+function closeCommunityDetail() {
+  $("detail-overlay").classList.remove("open");
 }
 
 // ------------------------- Appointments -------------------------
@@ -757,6 +1069,7 @@ $("filter-type").addEventListener("change", renderServices);
 renderApptPetOptions();
 renderAppointments();
 renderServices();
+renderProfileLists();
 renderHome();
 </script>
 </body>
